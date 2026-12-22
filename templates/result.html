@@ -1,0 +1,261 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Resume Analysis Results</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h1>Resume Analysis Results</h1>
+        <p>Your resume analysis report</p>
+    </header>
+
+    <main class="container">
+
+        <section class="upload-section">
+
+            <!-- Text Similarity Score -->
+            <h2>Resume Matching Score</h2>
+
+            <div class="score-card">
+
+                <div class="score-circle">
+                    {{ match_score }}%
+                </div>
+
+                <h3>Text Similarity Score</h3>
+
+                <p>
+                    Measures textual similarity between
+                    your resume and the job description.
+                </p>
+
+            </div>
+
+
+            <!-- Resume Strength Analysis -->
+            <h2>Resume Strength Analysis</h2>
+
+            <div class="strength-card">
+
+                <div class="strength-circle">
+                    {{ strength_percentage }}%
+                </div>
+
+                <h3>{{ resume_strength }}</h3>
+
+                <p>
+                    Percentage of recognized job-required skills
+                    found in your resume.
+                </p>
+
+            </div>
+
+
+            <!-- Skills Found -->
+            <h2>Skills Found in Your Resume</h2>
+
+            <div class="skills-container">
+
+                {% if resume_skills %}
+
+                    {% for skill in resume_skills %}
+                        <span class="skill-tag">
+                            {{ skill }}
+                        </span>
+                    {% endfor %}
+
+                {% else %}
+
+                    <p>No recognized skills found.</p>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- Matching Skills -->
+            <h2>Matching Skills</h2>
+
+            <div class="skills-container">
+
+                {% if matched_skills %}
+
+                    {% for skill in matched_skills %}
+                        <span class="skill-tag matched">
+                            {{ skill }}
+                        </span>
+                    {% endfor %}
+
+                {% else %}
+
+                    <p>No matching skills found.</p>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- Missing Skills -->
+            <h2>Missing Skills</h2>
+
+            <div class="skills-container">
+
+                {% if missing_skills %}
+
+                    {% for skill in missing_skills %}
+                        <span class="skill-tag missing">
+                            {{ skill }}
+                        </span>
+                    {% endfor %}
+
+                {% else %}
+
+                    <p>No missing skills detected.</p>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- Required Skills -->
+            <h2>Skills Required by the Job</h2>
+
+            <div class="skills-container">
+
+                {% if required_skills %}
+
+                    {% for skill in required_skills %}
+                        <span class="skill-tag">
+                            {{ skill }}
+                        </span>
+                    {% endfor %}
+
+                {% else %}
+
+                    <p>No recognized job skills found.</p>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- Improvement Suggestions -->
+            <h2>Resume Improvement Suggestions</h2>
+
+            <div class="suggestions-container">
+
+                {% if suggestions %}
+
+                    <ul>
+                        {% for suggestion in suggestions %}
+                            <li>{{ suggestion }}</li>
+                        {% endfor %}
+                    </ul>
+
+                {% else %}
+
+                    <p>No suggestions available.</p>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- Extracted Resume Text -->
+            <h2>Extracted Resume Text</h2>
+
+            <div class="result-content">
+
+                {% if resume_text %}
+                    <pre>{{ resume_text }}</pre>
+                {% else %}
+                    <p>No readable text found.</p>
+                {% endif %}
+
+            </div>
+
+
+            <!-- Job Description -->
+            <h2>Job Description</h2>
+
+            <div class="result-content">
+                <pre>{{ job_description }}</pre>
+            </div>
+
+
+            <!-- Download PDF Report -->
+            <h2>Download Your Analysis Report</h2>
+
+            <form action="/download-report"
+                  method="POST"
+                  class="download-form">
+
+                <input type="hidden"
+                       name="match_score"
+                       value="{{ match_score }}">
+
+                <input type="hidden"
+                       name="strength_percentage"
+                       value="{{ strength_percentage }}">
+
+                <input type="hidden"
+                       name="resume_strength"
+                       value="{{ resume_strength }}">
+
+                {% for skill in matched_skills %}
+                    <input type="hidden"
+                           name="matched_skills"
+                           value="{{ skill }}">
+                {% endfor %}
+
+                {% for skill in missing_skills %}
+                    <input type="hidden"
+                           name="missing_skills"
+                           value="{{ skill }}">
+                {% endfor %}
+
+                {% for skill in required_skills %}
+                    <input type="hidden"
+                           name="required_skills"
+                           value="{{ skill }}">
+                {% endfor %}
+
+                {% for suggestion in suggestions %}
+                    <input type="hidden"
+                           name="suggestions"
+                           value="{{ suggestion }}">
+                {% endfor %}
+
+                <button type="submit" class="download-button">
+                    Download PDF Report
+                </button>
+
+            </form>
+
+
+            <!-- Analyze Another Resume -->
+            <a href="/" class="back-link">
+                Analyze Another Resume
+            </a>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>AI Resume Analyzer | Portfolio Project</p>
+    </footer>
+
+</body>
+
+</html>
