@@ -2,6 +2,19 @@
 
 An intelligent resume analysis web application built with Python and Flask. It extracts information from resumes, compares candidate skills with job requirements, identifies missing skills, and generates a downloadable PDF analysis report.
 
+
+## Application Screenshots
+
+### Homepage
+![AI Resume Analyzer Homepage](screenshots/homepage.png)
+
+### Resume Analysis Results
+![Resume Analysis Results](screenshots/analysis-results.png)
+
+### Skills Analysis
+![Skills Analysis](screenshots/skills-analysis.png)
+
+
 ## Features
 
 - Upload resumes in PDF and DOCX formats.
